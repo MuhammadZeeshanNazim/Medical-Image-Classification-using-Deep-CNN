@@ -1,0 +1,23 @@
+# Kaggle API key (sensitive)
+kaggle.json
+Assignment#1.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Dataset (too large for GitHub)
+dataset/
+Data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
