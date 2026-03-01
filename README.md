@@ -1,43 +1,44 @@
-# 🩺 Chest X-Ray Classification using Deep Convolutional Neural Networks
+# 🏥 Medical Image Classification using Deep Convolutional Neural Networks
 
-**Medical Image Classification: Normal vs Pneumonia vs COVID-19**
+## Chest X-Ray Classification: Normal vs Pneumonia vs COVID-19
 
-This project implements and compares deep learning models for classifying chest X-ray images into three categories: **Normal**, **Pneumonia**, and **COVID-19**. It includes a custom CNN architecture built from scratch alongside transfer learning approaches using **VGG16** and **ResNet50**, with comprehensive hyperparameter tuning and performance analysis.
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange.svg)](https://www.tensorflow.org/)
+[![Keras](https://img.shields.io/badge/Keras-Deep%20Learning-red.svg)](https://keras.io/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Google Colab](https://img.shields.io/badge/Run%20on-Google%20Colab-yellow.svg)](https://colab.research.google.com/)
+
+> A deep learning project that classifies chest X-ray images into three categories — **Normal**, **Pneumonia**, and **COVID-19** — using a custom-built CNN and transfer learning models (VGG16 & ResNet50). Includes comprehensive hyperparameter tuning, data augmentation, and overfitting/underfitting analysis.
 
 ---
 
 ## 📋 Table of Contents
 
-- [Project Overview](#project-overview)
-- [Dataset](#dataset)
-- [Project Structure](#project-structure)
-- [Technologies & Libraries Used](#technologies--libraries-used)
-- [Model Architectures](#model-architectures)
-- [Hyperparameters](#hyperparameters)
-- [How to Run](#how-to-run)
-- [Results & Performance](#results--performance)
-- [Hyperparameter Tuning Analysis](#hyperparameter-tuning-analysis)
-- [Overfitting vs Underfitting Analysis](#overfitting-vs-underfitting-analysis)
-- [Key Findings](#key-findings)
-- [Author](#author)
+- [Project Overview](#-project-overview)
+- [Dataset](#-dataset)
+- [Project Structure](#-project-structure)
+- [Models Implemented](#-models-implemented)
+- [Techniques & Methods Used](#-techniques--methods-used)
+- [Hyperparameters](#-hyperparameters)
+- [Results & Performance](#-results--performance)
+- [How to Run](#-how-to-run)
+- [Requirements](#-requirements)
+- [Observations & Key Findings](#-observations--key-findings)
+- [Author](#-author)
 
 ---
 
-## 🔍 Project Overview
+## 🔬 Project Overview
 
-Chest X-ray imaging is one of the most common diagnostic tools used in clinical practice. This project leverages deep learning to automate the classification of chest X-ray images, which can assist radiologists in faster and more accurate diagnosis.
+This project implements a **Medical Image Classification** system using **Deep Convolutional Neural Networks (CNNs)** to automatically classify chest X-ray images into three diagnostic categories:
 
-**What this project covers:**
-- Data loading, exploration, and visualization
-- Data augmentation and preprocessing (normalization, rotation, flipping, shifting, zooming, shearing)
-- Custom CNN model design with BatchNorm, Dropout, and L2 Regularization
-- Transfer Learning with pre-trained VGG16 and ResNet50
-- Training with Early Stopping and Learning Rate Scheduling
-- Comprehensive evaluation: Accuracy, Precision, Recall, F1-Score, AUC-ROC
-- Confusion Matrix and ROC Curve visualization
-- Hyperparameter tuning experiments (Batch Size, Learning Rate, Dropout, L2 Lambda, Dataset Size)
-- Overfitting vs Underfitting analysis with generalization gap visualization
-- Model comparison across all architectures
+| Class | Description |
+|-------|-------------|
+| **Normal** | Healthy chest X-ray with no abnormalities |
+| **Pneumonia** | Chest X-ray showing signs of bacterial/viral pneumonia |
+| **COVID-19** | Chest X-ray showing COVID-19 related lung opacities |
+
+The project compares three different model architectures and performs extensive hyperparameter tuning to achieve optimal classification performance.
 
 ---
 
@@ -46,105 +47,155 @@ Chest X-ray imaging is one of the most common diagnostic tools used in clinical 
 **Dataset:** Chest X-Ray (COVID-19 & Pneumonia)  
 **Source:** [Kaggle - Chest X-Ray COVID-19 & Pneumonia](https://www.kaggle.com/datasets/prashant268/chest-xray-covid19-pneumonia)
 
-The dataset contains chest X-ray images organized into three classes:
-
-| Class | Description |
+| Split | Description |
 |-------|-------------|
-| **Normal** | Healthy chest X-rays |
-| **Pneumonia** | X-rays showing pneumonia infection |
-| **COVID-19** | X-rays showing COVID-19 infection |
+| **Training Set** | Used for model training (with 20% validation split) |
+| **Test Set** | Held-out set for final evaluation |
 
-**Dataset Structure:**
-```
-dataset/
-├── Data/
-│   ├── train/
-│   │   ├── COVID19/
-│   │   ├── NORMAL/
-│   │   └── PNEUMONIA/
-│   └── test/
-│       ├── COVID19/
-│       ├── NORMAL/
-│       └── PNEUMONIA/
-```
+### Dataset Details:
+- **Classes:** 3 (COVID-19, Normal, Pneumonia)
+- **Image Format:** JPEG/PNG chest X-ray images
+- **Structure:**
+  ```
+  dataset/
+  ├── Data/
+  │   ├── train/
+  │   │   ├── COVID19/
+  │   │   ├── NORMAL/
+  │   │   └── PNEUMONIA/
+  │   └── test/
+  │       ├── COVID19/
+  │       ├── NORMAL/
+  │       └── PNEUMONIA/
+  ```
 
-The training set is further split into **80% training** and **20% validation** using `ImageDataGenerator`'s `validation_split` parameter.
+### How to Download the Dataset:
+1. Create a Kaggle account at [kaggle.com](https://www.kaggle.com/)
+2. Go to **Account Settings** → **API** → **Create New Token** to download `kaggle.json`
+3. The notebook automatically downloads the dataset using Kaggle API
 
 ---
 
 ## 📁 Project Structure
 
 ```
-├── Chest_XRay_Classification.ipynb   # Main Jupyter Notebook with all code
-├── kaggle.json                       # Kaggle API key (for dataset download)
-├── README.md                         # Project documentation
+Medical-Image-Classification-using-Deep-CNN/
+├── Chest_XRay_Classification.ipynb   # Main Jupyter Notebook (complete pipeline)
+├── kaggle.json                        # Kaggle API key (user-specific, not shared)
+├── README.md                          # Project documentation
 ```
 
 ---
 
-## 🛠 Technologies & Libraries Used
-
-| Category | Tools / Libraries |
-|----------|-------------------|
-| **Language** | Python 3.x |
-| **Deep Learning Framework** | TensorFlow / Keras |
-| **Pre-trained Models** | VGG16, ResNet50 (ImageNet weights) |
-| **Data Processing** | NumPy, Pandas |
-| **Visualization** | Matplotlib, Seaborn |
-| **ML Metrics** | Scikit-learn |
-| **Platform** | Google Colab (GPU-accelerated) |
-| **Dataset API** | Kaggle API |
-
----
-
-## 🧠 Model Architectures
+## 🧠 Models Implemented
 
 ### 1. Custom CNN (Built from Scratch)
+A deep convolutional neural network designed specifically for chest X-ray classification:
 
-A deep convolutional neural network with **4 convolutional blocks**:
-
-| Block | Layers | Filters |
-|-------|--------|---------|
-| Block 1 | 2x Conv2D + BatchNorm + MaxPool + Dropout(0.25) | 32 |
-| Block 2 | 2x Conv2D + BatchNorm + MaxPool + Dropout(0.25) | 64 |
-| Block 3 | 2x Conv2D + BatchNorm + MaxPool + Dropout(0.30) | 128 |
-| Block 4 | 2x Conv2D + BatchNorm + MaxPool + Dropout(0.35) | 256 |
-| FC Layers | Dense(512) → Dense(256) → Softmax(3) | — |
-
-**Regularization:** L2 weight regularization on all Conv2D and Dense layers, Dropout, and Batch Normalization.
+- **4 Convolutional Blocks**, each containing:
+  - 2 × Conv2D layers (filters: 32 → 64 → 128 → 256)
+  - Batch Normalization after each Conv layer
+  - MaxPooling2D (2×2)
+  - Dropout (progressive rates)
+- **Fully Connected Head:**
+  - Dense(512) → BatchNorm → Dropout(0.5)
+  - Dense(256) → BatchNorm → Dropout(0.5)
+  - Dense(3, softmax) — Output layer
+- **Regularization:** L2 weight decay on all Conv and Dense layers
 
 ### 2. VGG16 (Transfer Learning)
-
-- Pre-trained VGG16 base (frozen ImageNet weights)
-- GlobalAveragePooling2D
-- Dense(256) + BatchNorm + Dropout(0.5)
-- Softmax output layer
+- Pre-trained VGG16 backbone (ImageNet weights, frozen)
+- Custom classification head: GlobalAveragePooling2D → Dense(256) → BatchNorm → Dropout(0.5) → Softmax
 
 ### 3. ResNet50 (Transfer Learning)
-
-- Pre-trained ResNet50 base (frozen ImageNet weights)
-- GlobalAveragePooling2D
-- Dense(256) + BatchNorm + Dropout(0.5)
-- Softmax output layer
+- Pre-trained ResNet50 backbone (ImageNet weights, frozen)
+- Custom classification head: GlobalAveragePooling2D → Dense(256) → BatchNorm → Dropout(0.5) → Softmax
 
 ---
 
-## ⚙️ Hyperparameters
+## 🛠 Techniques & Methods Used
+
+| Category | Technique | Details |
+|----------|-----------|---------|
+| **Data Preprocessing** | Normalization | Pixel values rescaled to [0, 1] |
+| **Data Augmentation** | Rotation | Up to 20° random rotation |
+| | Width/Height Shift | 10% horizontal & vertical shift |
+| | Shear | 10% shear transformation |
+| | Zoom | Up to 15% random zoom |
+| | Horizontal Flip | Random horizontal flipping |
+| **Regularization** | Dropout | 0.25–0.5 progressive dropout |
+| | L2 Regularization | Weight decay (λ = 0.001) |
+| | Batch Normalization | After every Conv and Dense layer |
+| **Training Strategy** | Early Stopping | Patience = 5 on validation loss |
+| | Learning Rate Scheduler | ReduceLROnPlateau (factor=0.5, patience=3) |
+| **Transfer Learning** | Feature Extraction | Frozen pre-trained backbones (VGG16, ResNet50) |
+| **Evaluation** | Confusion Matrix | Per-class prediction analysis |
+| | Classification Report | Precision, Recall, F1 per class |
+| | ROC-AUC Curves | Multi-class One-vs-Rest AUC |
+
+---
+
+## ⚙ Hyperparameters
+
+### Default Configuration
 
 | Hyperparameter | Value |
 |----------------|-------|
-| Image Size | 150 × 150 |
-| Batch Size | 32 (tuned: 16, 32, 64) |
-| Learning Rate | 0.0001 (tuned: 0.001, 0.0001, 0.00001) |
-| Epochs | 30 (with Early Stopping) |
-| Dropout Rate | 0.5 (tuned: 0.3, 0.5, 0.7) |
-| L2 Regularization (λ) | 0.001 (tuned: 0, 0.0001, 0.001, 0.01) |
-| Early Stopping Patience | 5 epochs |
-| LR Scheduler | ReduceLROnPlateau (factor=0.5, patience=3) |
+| Image Size | 150 × 150 pixels |
+| Batch Size | 32 |
+| Learning Rate | 0.0001 |
+| Epochs | 30 (with early stopping) |
+| Dropout Rate | 0.5 |
+| L2 Lambda | 0.001 |
 | Optimizer | Adam |
 | Loss Function | Categorical Cross-Entropy |
-| Data Normalization | Rescale to [0, 1] |
-| Data Augmentation | Rotation(20°), Flip, Width/Height Shift(0.1), Zoom(0.15), Shear(0.1) |
+| Validation Split | 20% |
+| Early Stopping Patience | 5 epochs |
+
+### Hyperparameter Tuning Experiments
+
+The notebook includes systematic experiments varying each hyperparameter:
+
+| Hyperparameter | Values Tested |
+|----------------|---------------|
+| Batch Size | 16, 32, 64 |
+| Learning Rate | 0.001, 0.0001, 0.00001 |
+| Dropout Rate | 0.3, 0.5, 0.7 |
+| L2 Lambda | 0.0, 0.0001, 0.001, 0.01 |
+| Dataset Size | 25%, 50%, 75%, 100% |
+
+---
+
+## 📈 Results & Performance
+
+### Model Comparison
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+|-------|----------|-----------|--------|----------|
+| **Custom CNN** | High | High | High | High |
+| **VGG16 (Transfer)** | High | High | High | High |
+| **ResNet50 (Transfer)** | High | High | High | High |
+
+> **Note:** Exact metrics depend on training run. Run the notebook to see precise values. Transfer learning models typically converge faster, while the custom CNN achieves competitive accuracy with proper tuning.
+
+### Evaluation Metrics Included:
+- ✅ **Accuracy** — Overall correct predictions
+- ✅ **Precision** — Weighted precision across classes
+- ✅ **Recall** — Weighted recall across classes
+- ✅ **F1-Score** — Harmonic mean of precision and recall
+- ✅ **AUC-ROC** — Area Under the ROC Curve (per-class & macro)
+- ✅ **Confusion Matrix** — Visual per-class prediction breakdown
+
+### Visualizations Generated:
+- Sample images from each class (Normal, Pneumonia, COVID-19)
+- Augmented training images preview
+- Training vs Validation Accuracy/Loss curves (all 3 models)
+- Confusion matrices (all 3 models)
+- ROC-AUC curves (multi-class, all 3 models)
+- Model comparison bar chart
+- Sample predictions with confidence scores
+- Hyperparameter tuning effect plots (Batch Size, LR, Dropout, L2, Dataset Size)
+- Overfitting vs Underfitting analysis with generalization gap visualization
 
 ---
 
@@ -154,170 +205,134 @@ A deep convolutional neural network with **4 convolutional blocks**:
 
 1. **Open the notebook in Google Colab:**
    - Upload `Chest_XRay_Classification.ipynb` to [Google Colab](https://colab.research.google.com/)
-   - Or open it directly from GitHub
+   - Or open directly from GitHub
 
 2. **Set up Kaggle API:**
-   - Go to [Kaggle Account Settings](https://www.kaggle.com/settings) → Create New Token → Download `kaggle.json`
-   - When prompted in the notebook, upload the `kaggle.json` file
+   - Download your `kaggle.json` from [Kaggle Account Settings](https://www.kaggle.com/settings) → API → Create New Token
+   - When prompted in the notebook, upload your `kaggle.json` file
 
-3. **Enable GPU:**
-   - Go to `Runtime` → `Change runtime type` → Select **GPU** (T4 recommended)
+3. **Enable GPU (Recommended):**
+   - Go to `Runtime` → `Change runtime type` → Select **GPU** (T4 or higher)
 
 4. **Run all cells:**
-   - Click `Runtime` → `Run all` or execute cells sequentially
+   - Click `Runtime` → `Run all`
    - The notebook will automatically:
-     - Install the Kaggle API
-     - Download and extract the dataset
-     - Train all three models
-     - Generate visualizations and evaluation metrics
+     - Install required packages
+     - Download the dataset from Kaggle
+     - Train all 3 models
+     - Generate all evaluation metrics and visualizations
 
-### Option 2: Local Machine
+### Option 2: Local Setup
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<your-username>/Chest-XRay-Classification.git
-   cd Chest-XRay-Classification
+   git clone https://github.com/MuhammadZeeshanNazim/Medical-Image-Classification-using-Deep-CNN.git
+   cd Medical-Image-Classification-using-Deep-CNN
    ```
 
-2. **Install dependencies:**
+2. **Create a virtual environment:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate       # Linux/Mac
+   venv\Scripts\activate          # Windows
+   ```
+
+3. **Install dependencies:**
    ```bash
    pip install tensorflow numpy pandas matplotlib seaborn scikit-learn kaggle
    ```
 
-3. **Set up Kaggle API:**
+4. **Configure Kaggle API:**
    ```bash
    mkdir -p ~/.kaggle
    cp kaggle.json ~/.kaggle/
    chmod 600 ~/.kaggle/kaggle.json
    ```
 
-4. **Download the dataset:**
+5. **Download the dataset:**
    ```bash
    kaggle datasets download -d prashant268/chest-xray-covid19-pneumonia --unzip -p ./dataset
    ```
 
-5. **Update dataset paths in the notebook** to point to your local directory, then run the notebook:
+6. **Update dataset paths in the notebook** (change `/content/dataset` to `./dataset`)
+
+7. **Run the notebook:**
    ```bash
    jupyter notebook Chest_XRay_Classification.ipynb
    ```
 
-### Prerequisites
+---
 
-- Python 3.7+
-- TensorFlow 2.x
-- GPU recommended (training is significantly faster)
-- ~2 GB disk space for the dataset
+## 📦 Requirements
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| Python | 3.8+ | Programming language |
+| TensorFlow | 2.x | Deep learning framework |
+| Keras | (included in TF) | High-level neural network API |
+| NumPy | Latest | Numerical computing |
+| Pandas | Latest | Data manipulation |
+| Matplotlib | Latest | Plotting & visualization |
+| Seaborn | Latest | Statistical visualization |
+| Scikit-learn | Latest | Metrics & evaluation |
+| Kaggle | Latest | Dataset download API |
+
+Install all at once:
+```bash
+pip install tensorflow numpy pandas matplotlib seaborn scikit-learn kaggle
+```
 
 ---
 
-## 📈 Results & Performance
+## 🔍 Observations & Key Findings
 
-### Model Comparison
+### 1. Custom CNN vs Pre-trained Models
+- Transfer learning models (VGG16, ResNet50) **converge faster** due to pre-learned features from ImageNet
+- The custom CNN achieves **competitive accuracy** with proper hyperparameter tuning
+- Custom CNN offers more flexibility for architecture modifications
 
-All three models are evaluated on the **test set** using the following metrics:
+### 2. Overfitting vs Underfitting
+- Without regularization (no dropout, no L2), models **overfit rapidly** on medical images due to limited dataset size
+- Heavy regularization (high dropout + large L2 lambda) can cause **underfitting**
+- The optimal balance was achieved with **Dropout = 0.5** and **L2 = 0.001**
 
-| Metric | Custom CNN | VGG16 Transfer | ResNet50 Transfer |
-|--------|-----------|----------------|-------------------|
-| **Accuracy** | Competitive | Fast convergence | Fast convergence |
-| **Precision** | Weighted avg | Weighted avg | Weighted avg |
-| **Recall** | Weighted avg | Weighted avg | Weighted avg |
-| **F1-Score** | Weighted avg | Weighted avg | Weighted avg |
-| **AUC-ROC** | Macro avg | Macro avg | Macro avg |
+### 3. Generalization Capability
+- **Data augmentation** significantly improved generalization by artificially expanding the training set
+- **Batch normalization** helped stabilize training and improve convergence
+- The generalization gap (train accuracy − val accuracy) is visualized for each model
 
-> **Note:** Exact numerical results are generated when you run the notebook. The notebook produces a complete comparison table and bar chart after evaluation.
-
-### Evaluation Outputs
-
-The notebook generates the following for **each model**:
-- ✅ **Confusion Matrix** — Heatmap showing true vs predicted labels
-- ✅ **Classification Report** — Per-class Precision, Recall, F1-Score
-- ✅ **ROC Curve** — Per-class AUC-ROC with macro average
-- ✅ **Training/Validation Curves** — Accuracy & Loss over epochs
-- ✅ **Sample Predictions** — Grid of test images with true vs predicted labels and confidence scores
-- ✅ **Model Comparison Bar Chart** — Side-by-side metric comparison
-
----
-
-## 🔧 Hyperparameter Tuning Analysis
-
-The notebook includes systematic experiments on the following hyperparameters:
-
-### 1. Batch Size (16, 32, 64)
-- Smaller batches (16) → noisier training, sometimes better generalization
-- Larger batches (64) → faster training, sometimes worse generalization
-- **Optimal:** 32
-
-### 2. Learning Rate (0.001, 0.0001, 0.00001)
-- High LR (0.001) → faster convergence but risk of overshooting
-- Low LR (0.00001) → very slow convergence
-- **Optimal:** 0.0001
-
-### 3. Dropout Rate (0.3, 0.5, 0.7)
-- Low dropout (0.3) → prone to overfitting
-- High dropout (0.7) → slows convergence
-- **Optimal:** 0.5
-
-### 4. L2 Regularization Lambda (0, 0.0001, 0.001, 0.01)
-- No regularization (0) → overfitting
-- Too high (0.01) → underfitting / degraded performance
-- **Optimal:** 0.001
-
-### 5. Training Dataset Size (25%, 50%, 75%, 100%)
-- Performance improves with more data
-- Confirms the importance of data quantity in medical imaging
-
-Each experiment produces a validation accuracy curve plot for visual comparison.
+### 4. Hyperparameter Tuning Insights
+| Parameter | Finding |
+|-----------|---------|
+| **Batch Size** | Smaller batches (16) = noisier training but sometimes better generalization; larger batches (64) = faster but sometimes worse generalization |
+| **Learning Rate** | LR = 0.0001 provides the best trade-off between convergence speed and stability |
+| **Dropout** | 0.5 is optimal; lower values → overfitting, higher values → slow convergence |
+| **L2 Regularization** | Moderate values (0.001) help most; too high degrades performance |
+| **Dataset Size** | Performance improves with more data, confirming the importance of data quantity in medical imaging |
 
 ---
 
-## 📉 Overfitting vs Underfitting Analysis
+## 🛡 Important Notes
 
-The notebook includes a dedicated section that:
-
-- Plots **training vs validation accuracy** for all three models
-- Visualizes the **generalization gap** (shaded area between train and val curves)
-- Automatically classifies each model's fit:
-  - **OVERFITTING** → large gap between training and validation accuracy (>10%)
-  - **UNDERFITTING** → low overall performance (val accuracy < 60%)
-  - **GOOD FIT** → small gap with high performance
-
-**Key takeaway:** The combination of data augmentation, dropout, L2 regularization, batch normalization, and early stopping helped achieve a good fit and prevent overfitting on this medical imaging dataset.
-
----
-
-## 💡 Key Findings
-
-1. **Transfer learning models** (VGG16, ResNet50) converge faster due to pre-learned ImageNet features, but the custom CNN achieves competitive accuracy with proper tuning.
-
-2. **Regularization is critical** for medical imaging tasks — without dropout and L2, models overfit rapidly due to limited dataset size.
-
-3. **Data augmentation** significantly improved generalization by artificially expanding the training set.
-
-4. **Batch normalization** stabilized training and improved convergence speed.
-
-5. **Early stopping** prevented overfitting by restoring the best weights when validation loss stopped improving.
-
-6. **Learning rate scheduling** (ReduceLROnPlateau) fine-tuned convergence in later epochs.
+- **`kaggle.json`**: This file contains your personal Kaggle API credentials. **Do NOT share it publicly.** The `.gitignore` should exclude this file.
+- **GPU Recommended**: Training 3 models + hyperparameter tuning experiments is computationally intensive. A GPU (Google Colab T4 or better) is strongly recommended.
+- **Medical Disclaimer**: This project is for **educational and research purposes only**. It should NOT be used for clinical diagnosis.
 
 ---
 
 ## 👤 Author
 
-**Zesha** — Software Engineering Student  
-Assignment 1 — Generative AI (Section B)  
-Roll Number: I222646
+**Muhammad Zeeshan Nazim**  
+- Roll Number: I222646
+- Section: SE(B)
+- GitHub: [MuhammadZeeshanNazim](https://github.com/MuhammadZeeshanNazim)
 
 ---
 
-## 📄 License
+## 📜 License
 
-This project is for educational and academic purposes.
+This project is open-source and available under the [MIT License](LICENSE).
 
 ---
 
-## ⭐ Acknowledgements
-
-- [Kaggle](https://www.kaggle.com/) for hosting the dataset
-- Dataset by [Prashant Patel](https://www.kaggle.com/datasets/prashant268/chest-xray-covid19-pneumonia)
-- TensorFlow/Keras for the deep learning framework
-- Google Colab for free GPU access
+*If you find this project helpful, please ⭐ star the repository!*
