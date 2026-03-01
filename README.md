@@ -2,31 +2,9 @@
 
 ## Chest X-Ray Classification: Normal vs Pneumonia vs COVID-19
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange.svg)](https://www.tensorflow.org/)
-[![Keras](https://img.shields.io/badge/Keras-Deep%20Learning-red.svg)](https://keras.io/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Google Colab](https://img.shields.io/badge/Run%20on-Google%20Colab-yellow.svg)](https://colab.research.google.com/)
-
 > A deep learning project that classifies chest X-ray images into three categories — **Normal**, **Pneumonia**, and **COVID-19** — using a custom-built CNN and transfer learning models (VGG16 & ResNet50). Includes comprehensive hyperparameter tuning, data augmentation, and overfitting/underfitting analysis.
 
----
 
-## 📋 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [Dataset](#-dataset)
-- [Project Structure](#-project-structure)
-- [Models Implemented](#-models-implemented)
-- [Techniques & Methods Used](#-techniques--methods-used)
-- [Hyperparameters](#-hyperparameters)
-- [Results & Performance](#-results--performance)
-- [How to Run](#-how-to-run)
-- [Requirements](#-requirements)
-- [Observations & Key Findings](#-observations--key-findings)
-- [Author](#-author)
-
----
 
 ## 🔬 Project Overview
 
@@ -111,60 +89,6 @@ A deep convolutional neural network designed specifically for chest X-ray classi
 - Pre-trained ResNet50 backbone (ImageNet weights, frozen)
 - Custom classification head: GlobalAveragePooling2D → Dense(256) → BatchNorm → Dropout(0.5) → Softmax
 
----
-
-## 🛠 Techniques & Methods Used
-
-| Category | Technique | Details |
-|----------|-----------|---------|
-| **Data Preprocessing** | Normalization | Pixel values rescaled to [0, 1] |
-| **Data Augmentation** | Rotation | Up to 20° random rotation |
-| | Width/Height Shift | 10% horizontal & vertical shift |
-| | Shear | 10% shear transformation |
-| | Zoom | Up to 15% random zoom |
-| | Horizontal Flip | Random horizontal flipping |
-| **Regularization** | Dropout | 0.25–0.5 progressive dropout |
-| | L2 Regularization | Weight decay (λ = 0.001) |
-| | Batch Normalization | After every Conv and Dense layer |
-| **Training Strategy** | Early Stopping | Patience = 5 on validation loss |
-| | Learning Rate Scheduler | ReduceLROnPlateau (factor=0.5, patience=3) |
-| **Transfer Learning** | Feature Extraction | Frozen pre-trained backbones (VGG16, ResNet50) |
-| **Evaluation** | Confusion Matrix | Per-class prediction analysis |
-| | Classification Report | Precision, Recall, F1 per class |
-| | ROC-AUC Curves | Multi-class One-vs-Rest AUC |
-
----
-
-## ⚙ Hyperparameters
-
-### Default Configuration
-
-| Hyperparameter | Value |
-|----------------|-------|
-| Image Size | 150 × 150 pixels |
-| Batch Size | 32 |
-| Learning Rate | 0.0001 |
-| Epochs | 30 (with early stopping) |
-| Dropout Rate | 0.5 |
-| L2 Lambda | 0.001 |
-| Optimizer | Adam |
-| Loss Function | Categorical Cross-Entropy |
-| Validation Split | 20% |
-| Early Stopping Patience | 5 epochs |
-
-### Hyperparameter Tuning Experiments
-
-The notebook includes systematic experiments varying each hyperparameter:
-
-| Hyperparameter | Values Tested |
-|----------------|---------------|
-| Batch Size | 16, 32, 64 |
-| Learning Rate | 0.001, 0.0001, 0.00001 |
-| Dropout Rate | 0.3, 0.5, 0.7 |
-| L2 Lambda | 0.0, 0.0001, 0.001, 0.01 |
-| Dataset Size | 25%, 50%, 75%, 100% |
-
----
 
 ## 📈 Results & Performance
 
@@ -178,24 +102,6 @@ The notebook includes systematic experiments varying each hyperparameter:
 
 > **Note:** Exact metrics depend on training run. Run the notebook to see precise values. Transfer learning models typically converge faster, while the custom CNN achieves competitive accuracy with proper tuning.
 
-### Evaluation Metrics Included:
-- ✅ **Accuracy** — Overall correct predictions
-- ✅ **Precision** — Weighted precision across classes
-- ✅ **Recall** — Weighted recall across classes
-- ✅ **F1-Score** — Harmonic mean of precision and recall
-- ✅ **AUC-ROC** — Area Under the ROC Curve (per-class & macro)
-- ✅ **Confusion Matrix** — Visual per-class prediction breakdown
-
-### Visualizations Generated:
-- Sample images from each class (Normal, Pneumonia, COVID-19)
-- Augmented training images preview
-- Training vs Validation Accuracy/Loss curves (all 3 models)
-- Confusion matrices (all 3 models)
-- ROC-AUC curves (multi-class, all 3 models)
-- Model comparison bar chart
-- Sample predictions with confidence scores
-- Hyperparameter tuning effect plots (Batch Size, LR, Dropout, L2, Dataset Size)
-- Overfitting vs Underfitting analysis with generalization gap visualization
 
 ---
 
@@ -323,16 +229,5 @@ pip install tensorflow numpy pandas matplotlib seaborn scikit-learn kaggle
 ## 👤 Author
 
 **Muhammad Zeeshan Nazim**  
-- Roll Number: I222646
-- Section: SE(B)
 - GitHub: [MuhammadZeeshanNazim](https://github.com/MuhammadZeeshanNazim)
 
----
-
-## 📜 License
-
-This project is open-source and available under the [MIT License](LICENSE).
-
----
-
-*If you find this project helpful, please ⭐ star the repository!*
